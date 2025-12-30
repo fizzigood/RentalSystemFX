@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Root container -->
+<!-- VBox = all elements are shown vertically -->
+<VBox xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.baummann.rentalsystemfx.controller.ItemsViewController"
+            spacing="10" alignment="CENTER">
+            <!-- spacing="10" = 10px between elements, alignment="CENTER" = centered horizontally -->
+
+    <!-- Adds margins around the container -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="Musikutrustning"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- Table view with items -->
+    <TableView fx:id="itemsTable" prefHeight="300" prefWidth="500">
+        <!-- Every colum is connected to the controller with setCellValueFactory -->
+        <columns>
+            <TableColumn fx:id="idColumn" text="Artikelnummer" prefWidth="50"/>
+            <TableColumn fx:id="nameColumn" text="Namn" prefWidth="200"/>
+            <TableColumn fx:id="typeColumn" text="Typ" prefWidth="160"/>
+            <TableColumn fx:id="priceColumn" text="Pris / dag" prefWidth="200"/>
+        </columns>
+
+    </TableView>
+
+    <!-- Buttons to manipulate data -->
+    <HBox spacing="10">
+        <Label text="Sök"/>
+        <TextField fx:id="searchField" promptText="Artikelnummer"/>
+        <Button text="Sök" onAction="#handleSearch"/>
+        <Button text="Visa alla" onAction="#handleShowAll"/>
+    </HBox>
+
+    <!-- Form to fill in information about an item -->
+    <Label text="Lägg till eller Ta bort en artikel:"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+    <GridPane hgap="10" vgap="10">
+
+        <Label text="Artikelnummer:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="idField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Namn:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Typ:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="typeComboBox"
+                  GridPane.rowIndex="3"
+                  GridPane.columnIndex="1"/>
+
+        <Label text="Märke:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="brandField"
+                   GridPane.rowIndex="4"
+                   GridPane.columnIndex="1"
+                   promptText="Endast instrument"/>
+                    <!-- The controller activates / deactivates this depending on type of item -->
+
+        <Label text="Pris:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="priceField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <!-- Horizontal box with buttons to add or delete items -->
+        <HBox spacing="10"
+              GridPane.rowIndex="5"
+              GridPane.columnIndex="1">
+
+            <Button text="Lägg till"
+                    prefWidth="120"
+                    onAction="#handleAddItem"/>
+
+            <Button text="Ta bort artikel"
+                    prefWidth="120"
+                    onAction="#handleDeleteItem" />
+        </HBox>
+    </GridPane>
+
+    <!-- Navigation -->
+    <Button text="Tillbaka till Huvudmenyn"
+            prefWidth="260"
+            onAction="#handleBackToMain"/>
+
+</VBox>

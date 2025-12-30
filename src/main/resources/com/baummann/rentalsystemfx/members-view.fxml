@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.baummann.rentalsystemfx.controller.MembersViewController"
+      spacing="15" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Hantera medlemskap i Musik-Klubben"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="membersTable" prefHeight="300" prefWidth="500">
+
+        <columns>
+            <TableColumn fx:id="idColumn" text="Medlemsnummer" prefWidth="200"/>
+            <TableColumn fx:id="nameColumn" text="Namn" prefWidth="200"/>
+            <TableColumn fx:id="policyColumn" text="Medlemskap" prefWidth="200"/>
+        </columns>
+
+    </TableView>
+
+    <HBox spacing="10">
+        <Label text="Sök medlem:"/>
+        <TextField fx:id="searchField" promptText="Medlemsnummer"/>
+        <Button text="Sök med medlemsnummer" onAction="#handleSearch"/>
+        <Button text="Visa alla" onAction="#handleShowAll"/>
+        <Button text="Ta bort medlem" onAction="#handleRemoveMember" />
+    </HBox>
+
+    <GridPane hgap="10" vgap="10">
+
+        <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="idField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Namn:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="nameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Policy:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="policyComboBox"
+                  GridPane.rowIndex="2"
+                  GridPane.columnIndex="1"/>
+
+        <HBox spacing="10"
+              GridPane.rowIndex="3"
+              GridPane.columnIndex="1">
+            <Button text="Lägg till" onAction="#handleAddMember"/>
+            <Button text="Ändra policy" onAction="#handleChangePolicy"/>
+            <Button text="Tillbaka till huvudmenyn" onAction="#handleBackToMain" />
+        </HBox>
+    </GridPane>
+
+</VBox>

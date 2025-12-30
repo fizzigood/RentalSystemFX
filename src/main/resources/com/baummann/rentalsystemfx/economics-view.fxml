@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.baummann.rentalsystemfx.controller.EconomicsViewController"
+      spacing="15" alignment="CENTER">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Ekonomisk översikt"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="10" alignment="CENTER_LEFT" prefWidth="300">
+
+        <Label fx:id="totalRevenueLabel"
+               text="Totala intäkter:"
+               style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+        <Label fx:id="rentalRevenueLabel"
+               text="Hyresintäkter:"
+               style="-fx-font-size: 13px;"/>
+
+        <Label fx:id="membershipRevenueLabel"
+               text="Medlemsavgifter:"
+               style="-fx-font-size: 13px;"/>
+
+    </VBox>
+
+    <!-- Navigation -->
+    <Button text="Tillbaka till huvudmenyn"
+            prefWidth="260"
+            onAction="#handleBackToMain"/>
+
+</VBox>
